@@ -23,6 +23,7 @@
   var header = document.getElementById('site-header');
   var nav = document.getElementById('global-nav');
   var navToggle = document.getElementById('nav-toggle');
+  var menuBackdrop = document.getElementById('menu-backdrop');
   var navSignin = document.getElementById('nav-signin');
   var indicator = document.getElementById('screen-indicator');
   var announcer = document.getElementById('route-announcer');
@@ -55,6 +56,8 @@
     nav.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Open menu');
+    document.body.classList.remove('menu-open');
+    if (menuBackdrop) menuBackdrop.hidden = true;
   }
 
   function showToast(message) {
@@ -281,7 +284,10 @@
     nav.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('menu-open', open);
+    if (menuBackdrop) menuBackdrop.hidden = !open;
   });
+  if (menuBackdrop) menuBackdrop.addEventListener('click', function () { closeNav(); });
 
   document.addEventListener('click', function (event) {
     var todo = event.target.closest('[data-todo]');
