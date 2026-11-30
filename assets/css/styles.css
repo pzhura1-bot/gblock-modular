@@ -75,6 +75,16 @@ em{font-style:normal;color:var(--accent)}
 .nav-signin{width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--muted);font-size:.9rem;font-weight:600;text-align:left;cursor:pointer}
 .header-actions{display:flex;align-items:center;gap:8px;flex:none}
 .nav-toggle{display:none;width:38px;height:34px;border:1px solid var(--border);background:var(--surface);cursor:pointer}
+.burger{display:block;position:relative;width:22px;height:16px;transition:transform .32s ease}
+.burger i{position:absolute;left:0;display:block;width:100%;height:2px;background:currentColor;transition:top .3s ease,transform .3s ease,opacity .2s ease}
+.burger i:nth-child(1){top:0}
+.burger i:nth-child(2){top:7px}
+.burger i:nth-child(3){top:14px}
+.nav-toggle[aria-expanded="true"] .burger{transform:rotate(180deg)}
+.nav-toggle[aria-expanded="true"] .burger i:nth-child(1){top:7px;transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.nav-toggle[aria-expanded="true"] .burger i:nth-child(3){top:7px;transform:rotate(-45deg)}
+.menu-backdrop{display:none}
 
 /* Screen system */
 #main{height:calc(100vh - var(--header-h));height:calc(100dvh - var(--header-h));overflow-y:auto;overflow-x:hidden;scrollbar-color:var(--border) transparent}
@@ -244,14 +254,23 @@ em{font-style:normal;color:var(--accent)}
 @media (max-width:900px){
   :root{--cols:8;--pad:24px;--gutter:14px}
   #main{touch-action:pan-y;overscroll-behavior-x:contain}
-  .global-nav{position:fixed;top:var(--header-h);left:0;right:0;z-index:115;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 14px 14px;border-bottom:1px solid var(--border);background:var(--bg-deep);box-shadow:0 12px 30px rgba(0,0,0,.35)}
-  .global-nav.is-open{display:flex}
-  .global-nav a,.global-nav .nav-signin{padding:11px 4px;border:0;border-bottom:1px solid var(--border);font-size:.92rem}
-  .global-nav .mobile-only{display:block!important;width:100%}
-  .global-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+  body.menu-open{overflow:hidden}
+  body.menu-open #main{overflow:hidden}
+  .site-header{z-index:180}
   .screen-indicator,.header-actions .contacts-toggle,.header-actions #signin-open{display:none!important}
   .header-actions{margin-left:auto}
+  .brand{gap:0!important}
+  .brand__mark{margin-right:12px}
   .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px}
+  .menu-backdrop{display:block;position:fixed;top:0;right:0;bottom:0;left:0;z-index:150;background:rgba(0,0,0,.66)}
+  .global-nav{position:fixed;top:var(--header-h);right:0;bottom:0;left:0;z-index:160;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:24px 18px 28px;border:0;background:rgba(11,15,9,.98);overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+  .global-nav.is-open{opacity:1;visibility:visible;pointer-events:auto}
+  .global-nav a,.global-nav .nav-signin{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-bottom:10px;padding:12px 16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.95rem;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--t),border-color var(--t),color var(--t)}
+  .global-nav a:hover,.global-nav .nav-signin:hover{border-color:var(--accent);background:var(--surface-2)}
+  .global-nav a[aria-current="page"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .global-nav .mobile-only{display:flex!important}
+  .global-nav .nav-signin{margin-top:6px;border-color:var(--accent);background:var(--accent);color:var(--on-gold);font-weight:700}
+  .global-nav .nav-signin:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-gold)}
   .screen--contacts.is-active{display:block!important}
   .footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #main.swipe-next .screen.is-active{animation:swipe-next-in .3s ease both}
