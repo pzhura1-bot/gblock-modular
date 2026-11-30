@@ -18,7 +18,7 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal-Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal-DihXLNYH.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body id="top">
   <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -88,29 +88,8 @@
 
           <div class="identity__grid">
             <div class="brand-object">
-              <div class="brand-object__frame" role="img" aria-label="Temporary GBlock concept cube — concept asset">
-                <svg class="cube-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="goldFace" x1="60" y1="60" x2="300" y2="300" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stop-color="#E8D49A" stop-opacity="0.95"/>
-                      <stop offset="0.55" stop-color="#D9B95F" stop-opacity="0.75"/>
-                      <stop offset="1" stop-color="#8A7336" stop-opacity="0.55"/>
-                    </linearGradient>
-                    <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#F2EFE8" stop-opacity="0.55"/>
-                      <stop offset="1" stop-color="#D9B95F" stop-opacity="0.15"/>
-                    </linearGradient>
-                  </defs>
-                  <path d="M72 96 L180 42 L288 96 V264 L180 318 L72 264 Z" stroke="url(#goldEdge)" stroke-width="1.5" fill="rgba(217,185,95,0.06)"/>
-                  <path d="M72 96 L180 150 L288 96" stroke="rgba(217,185,95,0.55)" stroke-width="1.5"/>
-                  <path d="M180 150 V318" stroke="rgba(217,185,95,0.45)" stroke-width="1.5"/>
-                  <path d="M118 128 L180 97 L242 128 V232 L180 263 L118 232 Z" fill="url(#goldFace)" fill-opacity="0.22" stroke="#D9B95F" stroke-width="2"/>
-                  <path d="M118 128 L180 159 L242 128" stroke="#D9B95F" stroke-width="1.6" opacity=".8"/>
-                  <path d="M180 159 V263" stroke="#D9B95F" stroke-width="1.6" opacity=".65"/>
-                  <path d="M214 172 H146 V228 H214 V205 H186" stroke="#F2EFE8" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-                  <path d="M72 180 L180 234 L288 180" stroke="rgba(217,185,95,0.16)" stroke-width="1"/>
-                </svg>
-                <span class="brand-object__marker">TEMPORARY BRAND OBJECT · CONCEPT ASSET</span>
+              <div class="brand-object__frame" id="hero-cube" role="img" aria-label="GBlock 3D mark">
+                <img class="cube-fallback" src="assets/img/gblock-cube.svg" alt="GBlock cube mark" width="160" height="188" loading="eager">
               </div>
               <p class="brand-object__tag">THE HUMAN SIDE OF OPPORTUNITY</p>
             </div>
@@ -234,69 +213,47 @@
           <p class="lede">Follow a fictional company from Dealflow to a Data Room, scoring and a direct conversation. Data Rooms and scoring are available at launch; Dealflow and conversations open with the market.</p>
         </header>
 
-        <div class="demo-banner reveal">
-          <span class="demo-banner__tag">DEMO / FICTIONAL DATA</span>
-          <div class="demo-banner__body">
-            <b>Fictional product example</b>
-            <span>All companies, people, logos and figures in this preview are synthetic. No allocation or investment offer is implied.</span>
-          </div>
-        </div>
-
-        <div class="discover-layers reveal">
-          <section class="tool-layer" aria-labelledby="tools-now-title">
-            <header class="tool-layer__head">
-              <p class="eyebrow">AVAILABLE NOW / PRODUCT LAYER</p>
-              <h3 id="tools-now-title">Use today</h3>
-            </header>
-            <div class="tool-grid">
-              <article class="tool">
+        <div class="discover-layout reveal">
+          <div class="discover-main">
+            <p class="eyebrow">AVAILABLE NOW / PRODUCT LAYER</p>
+            <div class="tool-feature-grid">
+              <article class="tool tool--feature">
                 <div class="tool__top"><h3>Data Room</h3><span class="status status--available">AVAILABLE NOW</span></div>
-                <p>Get the context. Reach the decision-maker.</p>
-                <p>Review company information while private documents stay under the owner’s control. Direct requests open with the market.</p>
+                <p class="tool__lead">Get the context. Reach the decision-maker.</p>
                 <details id="sample-data-room"><summary>Sample Data Room<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div><b>Northstar Robotics · public preview</b><br>Company overview · Public sample<br>Operating metrics · Synthetic data<br>Corporate documents · Owner approval</div></details>
                 <a class="tool__action" href="#sample-data-room">Open sample Data Room →</a>
               </article>
-              <article class="tool">
+              <article class="tool tool--feature">
                 <div class="tool__top"><h3>Scoring</h3><span class="status status--available">AVAILABLE NOW</span></div>
-                <p>Potential meets readiness.</p>
-                <p>Read the labelled axes and quadrants to understand where the project sits today. Company stage is a separate field.</p>
+                <p class="tool__lead">Potential meets readiness.</p>
                 <details id="sample-score"><summary>Sample report<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div><b>Northstar Robotics · labelled axes</b><br>Potential 112/150 · Readiness 98/150<br>Assessment of submitted information. No guarantee of outcomes.</div></details>
                 <a class="tool__action" href="#sample-score">Read a sample score →</a>
               </article>
-              <article class="tool">
+              <article class="tool tool--feature tool--catalog">
                 <div class="tool__top"><h3>Public Catalog</h3><span class="status status--available">AVAILABLE NOW</span></div>
-                <p>Explore the project directory.</p>
-                <p>Browse public projects and read their scoring reports. Review the documents each owner chooses to share.</p>
+                <p class="tool__lead">Explore the project directory.</p>
                 <details id="catalog-sample"><summary>Sample public preview<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div><b>Northstar Robotics</b><br>Public Data Room preview · Potential 112/150 · Readiness 98/150<br>Sensitive details, seller contact routes and introductions stay gated and operator-reviewable.</div></details>
                 <a class="tool__action" href="#catalog-sample">Open sample project →</a>
               </article>
-              <article class="tool tool--path">
-                <div class="tool__top"><h3>Ambassador path</h3><span class="status status--available">PATH AVAILABLE NOW</span></div>
-                <p>Invite people you can vouch for.</p>
-                <p>Ambassador is a path chosen after sign-in, not an audience or a separate account. It starts with a 30-point reputation floor and 3 invites; you share responsibility for every person you invite.</p>
-                <a class="tool__action" href="#ecosystem">Read the Ambassador terms →</a>
-              </article>
             </div>
-          </section>
+          </div>
 
-          <section class="tool-layer tool-layer--future" aria-labelledby="tools-later-title">
-            <header class="tool-layer__head">
-              <p class="eyebrow">OPENS WITH THE MARKET / FUTURE LAYER</p>
-              <h3 id="tools-later-title">Market workflows</h3>
-            </header>
-            <div class="tool-grid tool-grid--future">
-              <article class="tool">
-                <div class="tool__top"><h3>Dealflow</h3><span class="status status--planned">OPENS WITH THE MARKET</span></div>
-                <p>Find opportunities at every stage.</p>
-                <p>When the market opens, explore companies from Seed to Pre-IPO across primary and secondary markets, and open the project context before speaking with the project team, seller or authorised representative.</p>
-              </article>
-              <article class="tool">
-                <div class="tool__top"><h3>Conversation</h3><span class="status status--planned">OPENS WITH THE MARKET</span></div>
-                <p>Direct access to the other side.</p>
-                <p>When the market opens, project teams and investors, or buyers and sellers, can discuss traction, availability and terms with the project team, seller or authorised representative.</p>
-              </article>
+          <aside class="discover-side">
+            <div class="side-block side-block--path">
+              <p class="eyebrow">PATH AVAILABLE AFTER SIGN-IN</p>
+              <h3>Ambassador path</h3>
+              <p>Ambassador is a path chosen after sign-in, not an audience or a separate account. It starts with a 30-point reputation floor and 3 invites.</p>
+              <a class="tool__action" href="#ecosystem">Read the Ambassador terms →</a>
             </div>
-          </section>
+            <div class="side-block side-block--future">
+              <p class="eyebrow">OPENS WITH THE MARKET</p>
+              <h3>Market workflows</h3>
+              <div class="future-list">
+                <div><b>Dealflow</b><span>Find opportunities at every stage.</span></div>
+                <div><b>Conversation</b><span>Direct access to the other side.</span></div>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <p class="screen-note">The market opens later. This preview shows the full workflow with fictional data. At launch you can use Data Rooms, scoring, the public project directory and the Ambassador programme. GBlock is not an exchange, broker, or settlement platform. Project information supports your own evaluation; scoring and membership do not guarantee investment outcomes.</p>
@@ -311,44 +268,44 @@
           <p class="lede">Project information, identity checks and reputation each answer a different question. GBlock keeps them distinct.</p>
         </header>
 
-        <div class="axis-grid reveal" aria-label="Three independent trust axes">
-          <article class="axis" id="axis-status">
-            <p class="axis__index">01 / AXIS</p>
-            <h3>Status</h3>
-            <p class="axis__question">How did you enter, and what base rights do you have?</p>
-            <p class="axis__values">Ambassador · Waitlist applicant · Resident</p>
-            <details><summary>Levels &amp; exceptions<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Everyone registers as an Ambassador. Residency is earned through the waitlist and two vouches; the first comes from a member with approved KYC and the decisive second from a Resident. A one-time launch stage lets the operator appoint up to 50 first Residents. Market functions remain closed until the market opens.</p></details>
+        <div class="trust-layout reveal">
+          <article class="profile-card" aria-label="Example profile">
+            <p class="eyebrow">EXAMPLE PROFILE</p>
+            <div class="profile-card__person">
+              <span class="profile-card__avatar" aria-hidden="true">AR</span>
+              <div>
+                <b>Alex Rivera</b>
+                <span>Fictional member · demonstration only</span>
+              </div>
+            </div>
+            <div class="profile-card__axes">
+              <button type="button" class="axis-chip is-active" data-axis="status"><span>Status</span><b>Resident</b></button>
+              <button type="button" class="axis-chip" data-axis="trust"><span>Trust level</span><b>Vouched</b></button>
+              <button type="button" class="axis-chip" data-axis="rep"><span>Reputation</span><b>Core</b></button>
+            </div>
+            <p class="profile-card__summary" id="axis-summary">Resident answers market participation. Vouched answers identity assurance. Core answers reward tier. The access state is their combination.</p>
           </article>
 
-          <article class="axis" id="axis-trust">
-            <p class="axis__index">02 / AXIS</p>
-            <h3>Trust level</h3>
-            <p class="axis__question">How proven is your identity?</p>
-            <p class="axis__values">Anonymous · Vouched · Verified</p>
-            <details><summary>Levels &amp; exceptions<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Anonymous is the default and can browse and express buyer interest. Vouched comes from two guarantees by Verified members and allows sale blocks on a 24-hour freshness window. Verified means KYC through an external provider and allows sale blocks on a 72-hour window. You are never forced to reveal your identity to other members, and KYC does not change your status.</p></details>
-          </article>
-
-          <article class="axis" id="axis-reputation">
-            <p class="axis__index">03 / AXIS</p>
-            <h3>Reputation tier</h3>
-            <p class="axis__question">How much reputation have you built?</p>
-            <p class="axis__values">Member · Core · Principal · Partner · Vanguard</p>
-            <details><summary>Levels &amp; exceptions<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Tiers set the direct reward rate and, for Residents, the number of free Data Rooms. Rates run from 10% to 25%, refresh weekly, and cannot be bought. “Verified” always means the KYC trust level, never a reputation tier.</p></details>
-          </article>
-        </div>
-
-        <div class="trust-example reveal">
-          <div class="trust-example__head">
-            <p class="eyebrow">ONE DEMONSTRATION COMBINATION</p>
-            <h3>Independent axes, one access state</h3>
+          <div class="axis-panels">
+            <article class="axis-panel is-active" data-axis-panel="status" id="axis-status">
+              <p class="axis__index">01 / STATUS</p>
+              <h3>How did you enter?</h3>
+              <p class="axis__values">Ambassador · Waitlist applicant · Resident</p>
+              <p class="axis__desc">Everyone registers as an Ambassador. Residency is earned through the waitlist and two vouches; market functions remain closed until the market opens.</p>
+            </article>
+            <article class="axis-panel" data-axis-panel="trust" id="axis-trust">
+              <p class="axis__index">02 / TRUST LEVEL</p>
+              <h3>How proven is your identity?</h3>
+              <p class="axis__values">Anonymous · Vouched · Verified</p>
+              <p class="axis__desc">Anonymous can browse and express interest. Vouched comes from two Verified guarantees. Verified means KYC through an external provider; identity is never forced on other members.</p>
+            </article>
+            <article class="axis-panel" data-axis-panel="rep" id="axis-reputation">
+              <p class="axis__index">03 / REPUTATION</p>
+              <h3>How much reputation have you built?</h3>
+              <p class="axis__values">Member · Core · Principal · Partner · Vanguard</p>
+              <p class="axis__desc">Tiers set reward rate and, for Residents, free Data Rooms. Rates run from 10% to 25% and cannot be bought. “Verified” always means KYC, never a tier.</p>
+            </article>
           </div>
-          <div class="trust-example__values"><span>RESIDENT</span><span>VOUCHED</span><span>CORE</span></div>
-          <p>Resident answers market participation, Vouched answers identity assurance, and Core answers reward tier. A Resident can be Anonymous; a Vanguard member can be Vouched. Your access at any moment is the combination of all three.</p>
-        </div>
-
-        <div class="trust-note reveal">
-          <details><summary>Context before commitment<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Project information, identity checks and reputation each answer a different question. GBlock keeps them distinct so that a score is context for your own evaluation, not a promise of an outcome.</p></details>
-          <details><summary>Understand the club rules<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>GBlock is for discovery, access review and mediated introductions only. It does not execute investments, custody assets, settle transactions or create a public securities offering flow.</p></details>
         </div>
       </div>
     </section>
@@ -361,32 +318,31 @@
           <p class="lede">GBlock is the dealflow layer of the TECH HY Venture Club ecosystem: a private B2B market club, not an exchange, broker or advisor.</p>
         </header>
 
-        <div class="eco-grid reveal">
+        <div class="ecosystem-layout reveal">
           <article class="eco-core">
-            <span class="eco-core__tag">CORE PRODUCT</span>
+            <span class="eco-core__tag">CORE</span>
             <h3>GBlock Club</h3>
-            <p>Private-markets club. A club for project teams building ambitious companies, investors exploring early opportunities, and connectors bringing the right people together.</p>
+            <p>A private-market club for project teams, investors and connectors. One identity, one cabinet.</p>
             <div class="eco-core__links"><a href="#participate">Choose a path</a><a href="#trust">How trust works</a></div>
           </article>
 
-          <div class="eco-map">
-            <p class="eco-map__hint">CORE → DIRECTIONS · SELECT A CARD TO EXPLORE</p>
+          <div class="eco-orbit">
             <p class="eco-group-label">CURRENT PROGRAMMES &amp; STATUS</p>
-            <details class="eco-item eco-item--programme" id="eco-ambassador">
-              <summary><b>Ambassador programme</b><span>AVAILABLE PROGRAMME</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-              <p>Become a GBlock ambassador. Ambassadors grow the club by bringing private-market professionals into the community. An Ambassador account starts with a 30-point reputation floor and 3 invites, and you share responsibility for every person you invite.</p>
-              <p class="eco-item__note">Market workflows — blocks, dealflow, buying and selling — stay on the Resident path and open when the market opens; you can apply for Residency from the same account later.</p>
+            <details class="eco-node" id="eco-ambassador">
+              <summary><b>Ambassador</b><span>AVAILABLE NOW</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p>Grow the club by bringing private-market professionals into the community. An Ambassador account starts with a 30-point reputation floor and 3 invites.</p>
             </details>
-            <details class="eco-item eco-item--status" id="eco-residency">
+            <details class="eco-node" id="eco-residency">
               <summary><b>Residency</b><span>EARNED STATUS</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-              <p>Resident status is earned: apply to the waitlist and collect two vouches from members. Residents can vouch for others and open Data Rooms about other companies; the dealflow opens for them once the market opens.</p>
+              <p>Earned through the waitlist and two vouches. Residents can vouch for others and open Data Rooms about other companies; dealflow opens with the market.</p>
             </details>
-            <p class="eco-group-label eco-group-label--future">STRATEGIC DIRECTION / NOT YET AVAILABLE</p>
-            <details class="eco-item eco-item--strategy" id="eco-future">
-              <summary><b>GLabs / GPulse / GVoice / GFit</b><span>STRATEGIC DIRECTION</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-              <p>In five years, GBlock will be a unified ecosystem for the venture market built from five products. Each can be sold separately; together they work as one.</p>
-              <p class="eco-item__note">The public vision from the brief is preserved as a strategic direction; the current site shows GBlock capabilities available now and those opening later.</p>
-            </details>
+            <p class="eco-group-label eco-group-label--future">STRATEGIC DIRECTION / PLANNED</p>
+            <div class="eco-future-grid">
+              <details class="eco-node eco-node--future" id="eco-glabs"><summary><b>GLabs</b><span>PLANNED</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Part of the planned TECH HY Venture Club ecosystem. Strategic direction, not yet available.</p></details>
+              <details class="eco-node eco-node--future" id="eco-gpulse"><summary><b>GPulse</b><span>PLANNED</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Part of the planned TECH HY Venture Club ecosystem. Strategic direction, not yet available.</p></details>
+              <details class="eco-node eco-node--future" id="eco-gvoice"><summary><b>GVoice</b><span>PLANNED</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Part of the planned TECH HY Venture Club ecosystem. Strategic direction, not yet available.</p></details>
+              <details class="eco-node eco-node--future" id="eco-gfit"><summary><b>GFit</b><span>PLANNED</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Part of the planned TECH HY Venture Club ecosystem. Strategic direction, not yet available.</p></details>
+            </div>
           </div>
         </div>
       </div>
