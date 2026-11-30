@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 162 190" fill="none">
+  <title>GBlock gold cube</title>
+  <defs>
+    <linearGradient id="top" x1="17" y1="12" x2="143" y2="85" gradientUnits="userSpaceOnUse"><stop stop-color="#f1d987"/><stop offset=".53" stop-color="#dfc36e"/><stop offset="1" stop-color="#c7a64d"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="65" x2="89" y2="177" gradientUnits="userSpaceOnUse"><stop stop-color="#b28a32"/><stop offset=".48" stop-color="#cfac50"/><stop offset="1" stop-color="#b38f38"/></linearGradient>
+    <linearGradient id="front" x1="86" y1="87" x2="167" y2="134" gradientUnits="userSpaceOnUse"><stop stop-color="#e0be62"/><stop offset=".54" stop-color="#c8a34b"/><stop offset="1" stop-color="#a27b27"/></linearGradient>
+    <linearGradient id="inside" x1="101" y1="91" x2="143" y2="148" gradientUnits="userSpaceOnUse"><stop stop-color="#30260f"/><stop offset=".54" stop-color="#65501e"/><stop offset="1" stop-color="#a18437"/></linearGradient>
+    <linearGradient id="shelf" x1="101" y1="77" x2="145" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#57451b"/><stop offset="1" stop-color="#c7a54c"/></linearGradient>
+  </defs>
+  <path d="M0 42 80 0 160 42 80 85Z" fill="url(#top)"/>
+  <path d="M0 42 80 85V187L0 141Z" fill="url(#left)"/>
+  <path d="M80 85 160 42V141L80 187Z" fill="url(#inside)"/>
+  <path d="m96 95 47-27 17 10-42 24Z" fill="url(#shelf)"/>
+  <path d="m96 95 22 12v14l-22-13Z" fill="#443614"/>
+  <path d="m96 157 48-27v-24l-26 15-22-13Z" fill="url(#inside)"/>
+  <path d="m80 85 80-43v17L96 95v62l48-27v-24l-26 15v-19l42-24v63l-80 46Z" fill="url(#front)"/>
+  <path d="m.5 42 79.5 43 79.5-43M80 85v101.5m16-91.3 22 7 41.5-24M96 157l48-27v-24" stroke="#f6e2a0" stroke-opacity=".6" stroke-width=".65" stroke-linejoin="miter"/>
+</svg>
