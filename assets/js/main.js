@@ -17,7 +17,10 @@
     faq: 'join', 'faq-what': 'join', 'faq-market': 'join', 'faq-different': 'join',
     'faq-access': 'join', 'faq-path': 'join', 'faq-cost': 'join', 'faq-techhy': 'join',
     'faq-contact': 'join', 'faq-buy-sell': 'join', 'faq-private': 'join',
-    'faq-exchange': 'join', scoring: 'discover', reputation: 'trust', transparency: 'trust'
+    'faq-exchange': 'join', scoring: 'discover', reputation: 'trust', transparency: 'trust',
+    'sample-data-room': 'discover', 'sample-score': 'discover', 'catalog-sample': 'discover',
+    'axis-status': 'trust', 'axis-trust': 'trust', 'axis-reputation': 'trust',
+    'eco-ambassador': 'ecosystem', 'eco-residency': 'ecosystem', 'eco-future': 'ecosystem'
   };
 
   var header = document.getElementById('site-header');
@@ -51,13 +54,16 @@
     return null;
   }
 
-  function closeNav() {
+  function closeNav(options) {
+    var opts = options || {};
     if (!nav || !navToggle) return;
+    var wasOpen = nav.classList.contains('is-open');
     nav.classList.remove('is-open');
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Open menu');
     document.body.classList.remove('menu-open');
     if (menuBackdrop) menuBackdrop.hidden = true;
+    if (opts.focusToggle && wasOpen) navToggle.focus();
   }
 
   function showToast(message) {
@@ -125,6 +131,13 @@
         if (el) {
           var details = el.tagName === 'DETAILS' ? el : el.closest('details');
           if (details) details.open = true;
+          if (opts.focus !== false) {
+            var focusTarget = details ? details.querySelector('summary') : el;
+            if (focusTarget && focusTarget.focus) {
+              if (!focusTarget.hasAttribute('tabindex')) focusTarget.setAttribute('tabindex', '-1');
+              try { focusTarget.focus({ preventScroll: true }); } catch (e) { focusTarget.focus(); }
+            }
+          }
         }
       });
     }
@@ -170,7 +183,14 @@
     showScreen(route, { focus: focus, scrollTo: scrollTarget(raw) });
   }
 
-  function clearModule(reason) {
+  function focusModuleToggle(number) {
+    if (!grid || !number) return;
+    var toggle = grid.querySelector('.pmodule[data-module="' + number + '"] .pmodule__toggle');
+    if (!toggle || !toggle.focus) return;
+    try { toggle.focus({ preventScroll: true }); } catch (e) { toggle.focus(); }
+  }
+
+  function clearModule(reason, restoreTo) {
     if (!grid) return;
     state.activeModule = null;
     grid.setAttribute('data-active', '');
@@ -181,32 +201,81 @@
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
       if (detail) detail.hidden = true;
     });
+    if (restoreTo) focusModuleToggle(restoreTo);
     if (reason !== 'silent' && announcer) announcer.textContent = 'Participate composition reset';
   }
 
-  function animateGrid() {
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function captureModuleRects() {
+    var rects = {};
+    [].forEach.call(grid.querySelectorAll('.pmodule'), function (module) {
+      rects[module.getAttribute('data-module')] = module.getBoundingClientRect();
+    });
+    return rects;
+  }
+
+  function animateGrid(mutate) {
     if (!grid) return;
+    var noMotion = prefersReducedMotion();
+    var before = noMotion ? null : captureModuleRects();
     grid.classList.add('is-transitioning');
+    mutate();
+    if (!noMotion) {
+      [].forEach.call(grid.querySelectorAll('.pmodule'), function (module) {
+        var first = before[module.getAttribute('data-module')];
+        var last = module.getBoundingClientRect();
+        if (!first || !last.width || !last.height) return;
+        var dx = first.left - last.left;
+        var dy = first.top - last.top;
+        var sx = first.width / last.width;
+        var sy = first.height / last.height;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+        var inverted = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+        module.style.transformOrigin = 'top left';
+        function reset() {
+          module.style.transform = '';
+          module.style.transformOrigin = '';
+        }
+        if (module.animate) {
+          var animation = module.animate(
+            [{ transform: inverted }, { transform: 'none' }],
+            { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' }
+          );
+          if (animation.onfinish !== undefined) animation.onfinish = reset;
+          else window.setTimeout(reset, 320);
+        } else {
+          module.style.transform = inverted;
+          window.requestAnimationFrame(function () { module.style.transform = ''; });
+        }
+      });
+    }
     window.clearTimeout(state.transitionTimer);
     state.transitionTimer = window.setTimeout(function () {
       if (grid) grid.classList.remove('is-transitioning');
-    }, 300);
+    }, 320);
   }
 
   function setActiveModule(number) {
     if (!grid) return;
     var n = Number(number);
-    if (state.activeModule === n) { clearModule(); return; }
-    animateGrid();
-    state.activeModule = n;
-    grid.setAttribute('data-active', String(n));
-    [].forEach.call(grid.querySelectorAll('.pmodule'), function (module) {
-      var active = Number(module.getAttribute('data-module')) === n;
-      module.classList.toggle('is-active', active);
-      var toggle = module.querySelector('.pmodule__toggle');
-      var detail = module.querySelector('.pmodule__detail');
-      if (toggle) toggle.setAttribute('aria-expanded', String(active));
-      if (detail) detail.hidden = !active;
+    if (state.activeModule === n) {
+      animateGrid(function () { clearModule('toggle', n); });
+      return;
+    }
+    animateGrid(function () {
+      state.activeModule = n;
+      grid.setAttribute('data-active', String(n));
+      [].forEach.call(grid.querySelectorAll('.pmodule'), function (module) {
+        var active = Number(module.getAttribute('data-module')) === n;
+        module.classList.toggle('is-active', active);
+        var toggle = module.querySelector('.pmodule__toggle');
+        var detail = module.querySelector('.pmodule__detail');
+        if (toggle) toggle.setAttribute('aria-expanded', String(active));
+        if (detail) detail.hidden = !active;
+      });
     });
     if (announcer) {
       var title = grid.querySelector('.pmodule.is-active .pmodule__title');
@@ -224,15 +293,17 @@
     [].forEach.call(grid.querySelectorAll('[data-collapse]'), function (button) {
       button.addEventListener('click', function (event) {
         event.stopPropagation();
-        clearModule();
-        var toggle = grid.querySelector('.pmodule__toggle');
-        if (toggle && !isMobile()) toggle.focus();
+        var module = button.closest('.pmodule');
+        var number = module ? module.getAttribute('data-module') : null;
+        animateGrid(function () { clearModule('collapse', number); });
       });
     });
     grid.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && state.activeModule) {
+        var module = event.target.closest ? event.target.closest('.pmodule') : null;
+        var number = module ? module.getAttribute('data-module') : state.activeModule;
         event.stopPropagation();
-        clearModule();
+        animateGrid(function () { clearModule('escape', number); });
       }
     });
   }
@@ -275,7 +346,7 @@
     var msg = form.querySelector('[data-form-msg]');
     if (!email.value || !consent.checked) return;
     msg.hidden = false;
-    msg.textContent = 'Welcome! Check your email to complete setup. We sent a secure sign-in link from an official gblock.club address.';
+    msg.textContent = 'Demo complete — no email was sent and no account was created. In the live product, a secure sign-in link would arrive from an official gblock.club address.';
     form.querySelector('button[type="submit"]').disabled = true;
   });
 
@@ -287,7 +358,7 @@
     document.body.classList.toggle('menu-open', open);
     if (menuBackdrop) menuBackdrop.hidden = !open;
   });
-  if (menuBackdrop) menuBackdrop.addEventListener('click', function () { closeNav(); });
+  if (menuBackdrop) menuBackdrop.addEventListener('click', function () { closeNav({ focusToggle: true }); });
 
   document.addEventListener('click', function (event) {
     var todo = event.target.closest('[data-todo]');
@@ -354,6 +425,17 @@
   var signinInline = document.getElementById('signin-inline');
   var lastFocusBeforeSignin = null;
 
+  function signinFocusable() {
+    if (!signinModal) return [];
+    return [].filter.call(signinModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'), function (el) {
+      return !el.disabled && el.getClientRects().length > 0;
+    });
+  }
+
+  function visibleFocusTarget(el) {
+    return !!(el && el.focus && el.getClientRects && el.getClientRects().length > 0);
+  }
+
   function setSignin(open) {
     if (!signinModal || !signinBackdrop) return;
     signinModal.hidden = !open;
@@ -365,8 +447,9 @@
       setDrawer(false, false);
       if (signinClose) signinClose.focus();
     } else {
-      if (isMobile() && navToggle) navToggle.focus();
-      else if (lastFocusBeforeSignin && lastFocusBeforeSignin.focus) lastFocusBeforeSignin.focus();
+      var restore = lastFocusBeforeSignin;
+      if (!visibleFocusTarget(restore)) restore = isMobile() ? navToggle : (signinOpen || navSignin);
+      if (visibleFocusTarget(restore)) restore.focus();
     }
   }
 
@@ -382,11 +465,29 @@
   });
 
   document.addEventListener('keydown', function (event) {
+    if (event.key === 'Tab' && signinModal && !signinModal.hidden) {
+      var items = signinFocusable();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      var current = document.activeElement;
+      if (event.shiftKey && current === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (items.indexOf(current) === -1) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (event.key === 'Escape') {
       if (signinModal && !signinModal.hidden) { event.stopPropagation(); setSignin(false); return; }
       if (contactsDrawer && contactsDrawer.classList.contains('is-open')) focusDrawerTrigger();
       setDrawer(false);
-      closeNav();
+      closeNav({ focusToggle: true });
     }
   }, true);
 
