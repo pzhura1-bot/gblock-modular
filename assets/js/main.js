@@ -1,4 +1,6 @@
-/* GBlock modular prototype - responsive adaptation */
+/* GBlock modular prototype - design review follow-up */
+import { mountHeroCube } from './hero-cube.js';
+
 (function () {
   'use strict';
 
@@ -20,7 +22,8 @@
     'faq-exchange': 'join', scoring: 'discover', reputation: 'trust', transparency: 'trust',
     'sample-data-room': 'discover', 'sample-score': 'discover', 'catalog-sample': 'discover',
     'axis-status': 'trust', 'axis-trust': 'trust', 'axis-reputation': 'trust',
-    'eco-ambassador': 'ecosystem', 'eco-residency': 'ecosystem', 'eco-future': 'ecosystem'
+    'eco-ambassador': 'ecosystem', 'eco-residency': 'ecosystem', 'eco-future': 'ecosystem',
+    'eco-glabs': 'ecosystem', 'eco-gpulse': 'ecosystem', 'eco-gvoice': 'ecosystem', 'eco-gfit': 'ecosystem'
   };
 
   var header = document.getElementById('site-header');
@@ -538,6 +541,35 @@
   }
   openFaq(window.location.hash);
   window.addEventListener('hashchange', function () { openFaq(window.location.hash); });
+
+  /* Trust axis selector */
+  var axisChips = [].slice.call(document.querySelectorAll('[data-axis]'));
+  var axisPanels = [].slice.call(document.querySelectorAll('[data-axis-panel]'));
+  var axisSummary = document.getElementById('axis-summary');
+  var axisText = {
+    status: 'Resident answers market participation. It shows how you entered GBlock and what base rights you have.',
+    trust: 'Vouched answers identity assurance. It shows how proven your identity is, independent of status or tier.',
+    rep: 'Core answers reputation tier. It shows reward rate and reputation growth, independent of KYC or status.'
+  };
+  function setAxis(axis) {
+    axisChips.forEach(function (btn) {
+      var active = btn.getAttribute('data-axis') === axis;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    axisPanels.forEach(function (panel) {
+      panel.classList.toggle('is-active', panel.getAttribute('data-axis-panel') === axis);
+    });
+    if (axisSummary && axisText[axis]) axisSummary.textContent = axisText[axis];
+  }
+  axisChips.forEach(function (btn) {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
+    btn.addEventListener('click', function () { setAxis(btn.getAttribute('data-axis')); });
+  });
+
+  /* Hero cube */
+  var heroCube = document.getElementById('hero-cube');
+  if (heroCube) mountHeroCube(heroCube);
 
   syncFromHash();
 })();
