@@ -61,11 +61,13 @@
         <button class="btn btn--ghost btn--small contacts-toggle" id="contacts-toggle" type="button" aria-controls="contacts" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Contacts</button>
         <button class="btn btn--ghost btn--small" id="signin-open" type="button" aria-controls="signin-modal" aria-expanded="false">Sign in</button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
     </div>
   </header>
+
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
 
   <main id="main">
     <div class="route-announcer visually-hidden" id="route-announcer" aria-live="polite"></div>
