@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10140e">
+  <meta name="description" content="Where reputation becomes your strongest asset. Register with your email and a secure magic link.">
+  <meta property="og:site_name" content="GBlock">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GBlock — Private B2B market space">
+  <meta property="og:description" content="Where reputation becomes your strongest asset. Register with your email and a secure magic link.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <title>GBlock — Private B2B market space</title>
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-192.png">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal-Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-latin-opsz-normal-DihXLNYH.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.7-1.5 1.2-1.5 2.5"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M10.5 13.5 6.5 16M13.5 13.5l4 2.5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1 3-1 5-1 5s2 0 5-1M9 15l-3-3c1-6 5-10 13-10 0 8-4 12-10 13z"/><circle cx="14.5" cy="9.5" r="2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brand-link" href="#identity" aria-label="GBlock — identity screen">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand__name">G<strong>Block</strong></span>
+      </a>
+
+      <span class="screen-indicator" id="screen-indicator" aria-live="polite">01 / 06 · IDENTITY</span>
+
+      <nav class="global-nav" id="global-nav" aria-label="Global navigation">
+        <a href="#identity" data-route="identity">Identity</a>
+        <a href="#participate" data-route="participate">Participate</a>
+        <a href="#discover" data-route="discover">Discover</a>
+        <a href="#trust" data-route="trust">Trust</a>
+        <a href="#ecosystem" data-route="ecosystem">Ecosystem</a>
+        <a href="#join" data-route="join">Join</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn--ghost btn--small contacts-toggle" id="contacts-toggle" type="button" aria-controls="contacts" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Contacts</button>
+        <button class="btn btn--ghost btn--small" id="signin-open" type="button" aria-controls="signin-modal" aria-expanded="false">Sign in</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="Open menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+
+      <div class="mobile-header" id="mobile-header">
+        <button class="mobile-back" id="mobile-back" type="button" aria-label="Back to menu"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <span class="mobile-header__title" id="mobile-header-title">GBlock</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="route-announcer visually-hidden" id="route-announcer" aria-live="polite"></div>
+
+    <section class="screen screen--launcher is-active" id="launcher" role="region" aria-label="GBlock menu">
+      <div class="container">
+        <div class="launcher__inner">
+          <div class="launcher__hero">
+            <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <h1>GBlock</h1>
+            <p>Good opportunities begin with the right people.</p>
+          </div>
+          <nav class="launcher__links" aria-label="Choose a screen">
+            <button type="button" data-route="identity"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Identity</span></button>
+            <button type="button" data-route="participate"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Participate</span></button>
+            <button type="button" data-route="discover"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Discover</span></button>
+            <button type="button" data-route="trust"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Trust</span></button>
+            <button type="button" data-route="ecosystem"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg><span>Ecosystem</span></button>
+            <button type="button" data-route="join"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg><span>Join</span></button>
+            <button type="button" data-contacts><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Contacts</span></button>
+          </nav>
+          <p class="launcher__foot">Private-markets club. Not an exchange, broker or settlement platform. Scoring does not guarantee returns.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--identity" id="identity" role="region" aria-labelledby="identity-title">
+      <div class="container">
+        <header class="screen__head identity__head">
+          <p class="eyebrow">01 / IDENTITY</p>
+          <h1 id="identity-title">Good opportunities begin with the <em>right people.</em></h1>
+          <p class="lede">A club for project teams building ambitious companies, investors exploring early opportunities, and connectors bringing the right people together.</p>
+          <p class="lede" style="margin-top:10px;">Present your project in a Data Room, get a structured score and meet the people behind other projects. The market opens later.</p>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="#participate">Explore your place <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#discover">See how it works</a>
+          </div>
+        </header>
+
+        <div class="identity__grid">
+          <div class="brand-object reveal">
+            <div class="brand-object__frame" role="img" aria-label="GBlock mark">
+              <svg class="cube-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="goldFace" x1="60" y1="60" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#E8D49A" stop-opacity="0.95"/>
+                    <stop offset="0.55" stop-color="#D9B95F" stop-opacity="0.75"/>
+                    <stop offset="1" stop-color="#8A7336" stop-opacity="0.55"/>
+                  </linearGradient>
+                  <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#F2EFE8" stop-opacity="0.55"/>
+                    <stop offset="1" stop-color="#D9B95F" stop-opacity="0.15"/>
+                  </linearGradient>
+                </defs>
+                <path d="M72 96 L180 42 L288 96 V264 L180 318 L72 264 Z" stroke="url(#goldEdge)" stroke-width="1.5" fill="rgba(217,185,95,0.03)"/>
+                <path d="M72 96 L180 150 L288 96" stroke="rgba(217,185,95,0.45)" stroke-width="1.5"/>
+                <path d="M180 150 V318" stroke="rgba(217,185,95,0.35)" stroke-width="1.5"/>
+                <path d="M118 128 L180 97 L242 128 V232 L180 263 L118 232 Z" fill="url(#goldFace)" fill-opacity="0.08" stroke="#D9B95F" stroke-width="2"/>
+                <path d="M118 128 L180 159 L242 128" stroke="#D9B95F" stroke-width="1.6" opacity=".7"/>
+                <path d="M180 159 V263" stroke="#D9B95F" stroke-width="1.6" opacity=".5"/>
+                <path d="M214 172 H146 V228 H214 V205 H186" stroke="#F2EFE8" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+                <path d="M72 180 L180 234 L288 180" stroke="rgba(217,185,95,0.12)" stroke-width="1"/>
+              </svg>
+            </div>
+            <p class="brand-object__tag">THE HUMAN SIDE OF OPPORTUNITY</p>
+          </div>
+
+          <div class="principles reveal" aria-label="Key principles">
+            <article class="principle">
+              <div class="principle__head"><b>01</b> Reputation</div>
+              <p>Every invite and market action carries reputation consequences, so access is earned and protected.</p>
+            </article>
+            <article class="principle">
+              <div class="principle__head"><b>02</b> Access</div>
+              <p>Discovery is safe, sensitive details are gated, and operator review protects every critical action.</p>
+            </article>
+            <article class="principle">
+              <div class="principle__head"><b>03</b> Responsibility</div>
+              <p>Trust inside the community is based on reputation, activity, and real contribution. Your reputation grows when you bring value, close mutual deals, make useful introductions, and help others create results.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--participate" id="participate" role="region" aria-labelledby="participate-title">
+      <div class="container">
+        <header class="screen__head">
+          <p class="eyebrow">02 / PARTICIPATE</p>
+          <h2 id="participate-title">Find your place.<br>Bring your strengths.</h2>
+          <p class="lede">One account connects you to the club. You can build, invest and introduce people — these paths can work together.</p>
+        </header>
+
+        <div class="participate-grid" id="participate-grid" data-active="">
+          <article class="pmodule" data-module="1">
+            <button class="pmodule__toggle" type="button" aria-expanded="false" aria-controls="pdetail-1">
+              <span class="pmodule__num">01 / AUDIENCE</span>
+              <span class="pmodule__title">For project teams</span>
+              <span class="pmodule__need">Give your company a clear home.</span>
+              <span class="pmodule__hint">Select <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+            </button>
+            <div class="pmodule__detail" id="pdetail-1" hidden>
+              <dl>
+                <div><dt>Need</dt><dd>Share a Data Room through a public link and make your project discoverable inside the club.</dd></div>
+                <div><dt>Value</dt><dd>Validate your traction and grow your reputation. Use scoring to understand potential and readiness. Meet investors in the club; conversations open together with the market.</dd></div>
+                <div><dt>Mechanics</dt><dd>Your Data Room · Potential &amp; Readiness · Investor conversations (opens later)</dd></div>
+                <div><dt>Constraints</dt><dd>Referral rewards depend on confirmed revenue and programme terms. Registration through a public Data Room link does not itself earn reputation.</dd></div>
+                <div><dt>Next action</dt><dd><a href="#discover">See a sample Data Room</a> in Discover.</dd></div>
+              </dl>
+              <button class="collapse-btn" type="button" data-collapse>Collapse module</button>
+            </div>
+          </article>
+
+          <article class="pmodule" data-module="2">
+            <button class="pmodule__toggle" type="button" aria-expanded="false" aria-controls="pdetail-2">
+              <span class="pmodule__num">02 / AUDIENCE</span>
+              <span class="pmodule__title">For investors</span>
+              <span class="pmodule__need">Discover projects now, offers when the market opens.</span>
+              <span class="pmodule__hint">Select <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+            </button>
+            <div class="pmodule__detail" id="pdetail-2" hidden>
+              <dl>
+                <div><dt>Need</dt><dd>Browse the public project directory today; offers and direct conversations follow with the market.</dd></div>
+                <div><dt>Value</dt><dd>Browse public projects and read their scoring reports. Review the documents each owner chooses to share.</dd></div>
+                <div><dt>Mechanics</dt><dd>Explore projects · Review the evidence · Contact the other side (opens later)</dd></div>
+                <div><dt>Constraints</dt><dd>Contact with project teams and sellers opens together with the market.</dd></div>
+                <div><dt>Next action</dt><dd><a href="#discover">Explore the project directory</a>.</dd></div>
+              </dl>
+              <button class="collapse-btn" type="button" data-collapse>Collapse module</button>
+            </div>
+          </article>
+
+          <article class="pmodule" data-module="3">
+            <button class="pmodule__toggle" type="button" aria-expanded="false" aria-controls="pdetail-3">
+              <span class="pmodule__num">03 / AUDIENCE</span>
+              <span class="pmodule__title">For connectors</span>
+              <span class="pmodule__need">Turn a thoughtful introduction into a lasting relationship.</span>
+              <span class="pmodule__hint">Select <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+            </button>
+            <div class="pmodule__detail" id="pdetail-3" hidden>
+              <dl>
+                <div><dt>Need</dt><dd>Help the right project teams and investors find each other.</dd></div>
+                <div><dt>Value</dt><dd>Invite people you can vouch for. Build reputation through responsible participation.</dd></div>
+                <div><dt>Mechanics</dt><dd>Your network · Thoughtful introductions · Reputation &amp; Rewards</dd></div>
+                <div><dt>Constraints</dt><dd>Participate in eligible referral rewards under the programme terms.</dd></div>
+                <div><dt>Next action</dt><dd><a href="#ecosystem">Explore the Ambassador programme</a>.</dd></div>
+              </dl>
+              <button class="collapse-btn" type="button" data-collapse>Collapse module</button>
+            </div>
+          </article>
+
+          <article class="pmodule" data-module="4">
+            <button class="pmodule__toggle" type="button" aria-expanded="false" aria-controls="pdetail-4">
+              <span class="pmodule__num">04 / PUBLIC CATALOG</span>
+              <span class="pmodule__title">Explore projects</span>
+              <span class="pmodule__need">Browse public projects and read their scoring reports.</span>
+              <span class="pmodule__hint">Select <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+            </button>
+            <div class="pmodule__detail" id="pdetail-4" hidden>
+              <dl>
+                <div><dt>Need</dt><dd>Review the documents each owner chooses to share.</dd></div>
+                <div><dt>Value</dt><dd>Potential and Readiness are separate axes, each out of 150. A report evaluates submitted information; it does not guarantee performance or investment returns.</dd></div>
+                <div><dt>Mechanics</dt><dd>Data Rooms, project scoring, the public project catalog, scoring vouchers and the Ambassador programme.</dd></div>
+                <div><dt>Constraints</dt><dd>Public discovery uses safe previews only. Sensitive details, seller contact routes, gated block information and introductions require approved access and remain operator-reviewable.</dd></div>
+                <div><dt>Next action</dt><dd><a href="#discover">Explore the project directory</a>.</dd></div>
+              </dl>
+              <button class="collapse-btn" type="button" data-collapse>Collapse module</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="participate__foot">
+          <p>One expanded module at a time. Alternatives stay visible; press Escape while focused inside a module to collapse it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--discover" id="discover" role="region" aria-labelledby="discover-title">
+      <div class="container">
+        <header class="screen__head">
+          <p class="eyebrow">03 / DISCOVER</p>
+          <h2 id="discover-title">From a first look<br>to a real conversation.</h2>
+          <p class="lede">Follow a fictional company from Dealflow to a Data Room, scoring and a direct conversation. Data Rooms and scoring are available at launch; Dealflow and conversations open with the market.</p>
+        </header>
+
+        <div class="demo-banner reveal">
+          <span class="demo-banner__tag">DEMO / FICTIONAL DATA</span>
+          <div class="demo-banner__body">
+            <b>Fictional product example</b>
+            <span>All companies, people, logos and figures in this preview are synthetic. No allocation or investment offer is implied.</span>
+          </div>
+        </div>
+
+        <div class="tool-grid reveal">
+          <article class="tool">
+            <div class="tool__top"><h3>Data Room</h3><span class="status status--available">AVAILABLE</span></div>
+            <p>Get the context. Reach the decision-maker.</p>
+            <p style="margin-top:8px;">Review company information while private documents stay under the owner’s control. Direct requests to a project team or seller open together with the market.</p>
+            <details><summary>Details<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div>Company overview · Public sample<br>Operating metrics · Synthetic data<br>Corporate documents · Owner approval</div></details>
+            <a class="tool__action" href="#join">Join GBlock →</a>
+          </article>
+          <article class="tool">
+            <div class="tool__top"><h3>Scoring</h3><span class="status status--available">AVAILABLE</span></div>
+            <p>Potential meets readiness.</p>
+            <p style="margin-top:8px;">Read the labelled axes and quadrants to understand where the project sits today. Company stage is a separate field; a score is context for your own evaluation.</p>
+            <details><summary>Details<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div>Potential and Readiness are separate axes, each out of 150. Assessment of submitted information. No guarantee of outcomes.</div></details>
+            <a class="tool__action" href="#join">Join GBlock →</a>
+          </article>
+          <article class="tool">
+            <div class="tool__top"><h3>Public Catalog</h3><span class="status status--available">AVAILABLE</span></div>
+            <p>Explore the project directory.</p>
+            <p style="margin-top:8px;">Browse public projects and read their scoring reports. Review the documents each owner chooses to share.</p>
+            <details><summary>Details<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div>Public discovery uses safe previews only. Sensitive details, seller contact routes, gated block information and introductions require approved access and remain operator-reviewable.</div></details>
+            <a class="tool__action" href="#participate">Explore projects →</a>
+          </article>
+          <article class="tool">
+            <div class="tool__top"><h3>Dealflow</h3><span class="status status--planned">OPENS WITH THE MARKET</span></div>
+            <p>Find opportunities at every stage.</p>
+            <p style="margin-top:8px;">When the market opens, explore companies from Seed to Pre-IPO across primary and secondary markets, and open the project context before speaking with the project team, seller or authorised representative.</p>
+          </article>
+          <article class="tool">
+            <div class="tool__top"><h3>Conversation</h3><span class="status status--planned">OPENS WITH THE MARKET</span></div>
+            <p>Direct access to the other side.</p>
+            <p style="margin-top:8px;">When the market opens, project teams and investors, or buyers and sellers, can discuss traction, availability and terms with the project team, seller or authorised representative.</p>
+            <details><summary>Details<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div>Fictional preview. Direct conversations open together with the market.</div></details>
+          </article>
+          <article class="tool">
+            <div class="tool__top"><h3>Ambassador programme</h3><span class="status status--rollout">AVAILABLE</span></div>
+            <p>Invite others as an Ambassador.</p>
+            <p style="margin-top:8px;">Ambassadors grow the club by bringing private-market professionals into the community. An Ambassador account starts with a 30-point reputation floor and 3 invites, and you share responsibility for every person you invite.</p>
+            <a class="tool__action" href="#ecosystem">Read the Ambassador terms →</a>
+          </article>
+        </div>
+
+        <p class="screen-note">The market opens later. This preview shows the full workflow with fictional data. At launch you can use Data Rooms, scoring, the public project directory and the Ambassador programme. GBlock is not an exchange, broker, or settlement platform. Project information supports your own evaluation; scoring and membership do not guarantee investment outcomes.</p>
+      </div>
+    </section>
+
+    <section class="screen screen--trust" id="trust" role="region" aria-labelledby="trust-title">
+      <div class="container">
+        <header class="screen__head">
+          <p class="eyebrow">04 / TRUST</p>
+          <h2 id="trust-title">Trust needs<br>more than a badge.</h2>
+          <p class="lede">Project information, identity checks and reputation each answer a different question. GBlock keeps them distinct.</p>
+        </header>
+
+        <div class="system-grid reveal">
+          <section class="system">
+            <h3><span>SYSTEM A</span> Reputation-backed entry</h3>
+            <p style="color:var(--muted);font-size:.84rem;line-height:1.65;">Every invite and market action carries reputation consequences, so access is earned and protected.</p>
+            <details style="margin-top:12px;"><summary>What makes GBlock different from others?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Our core difference is the reputation economy. We respect privacy and personal identity. Trust inside the community is based on reputation, activity, and real contribution. Your reputation grows when you bring value, close mutual deals, make useful introductions, and help others create results. At the same time, responsibility is shared. If a person you invited acts badly, scams someone, or damages trust, both the invitee and the person who invited them may be penalized. This protects the community and keeps it clean, responsible, and safer for everyone.</p></details>
+          </section>
+
+          <section class="system">
+            <h3><span>SYSTEM B</span> Resident status is earned</h3>
+            <p style="color:var(--muted);font-size:.84rem;line-height:1.65;">Anyone can register with an email address. Resident status is earned: apply to the waitlist and collect two vouches from members. Residents can vouch for others and open Data Rooms about other companies; the dealflow opens for them once the market opens. The Data Room, Scoring and Ambassador paths combine in one account.</p>
+          </section>
+
+          <section class="system">
+            <h3><span>SYSTEM C</span> Private by design</h3>
+            <p style="color:var(--muted);font-size:.84rem;line-height:1.65;">Discovery is safe, sensitive details are gated, and operator review protects every critical action.</p>
+            <details style="margin-top:12px;"><summary>Scoring gives a structured view<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p>Potential and Readiness are separate axes, each out of 150. A report evaluates submitted information; it does not guarantee performance or investment returns.</p></details>
+          </section>
+        </div>
+
+        <div class="trust-extra reveal">
+          <div class="static-panel">
+            <b>Context before commitment</b>
+            <p>Project information, identity checks and reputation each answer a different question. GBlock keeps them distinct.</p>
+          </div>
+          <div class="static-panel">
+            <b>Understand the club rules</b>
+            <p>GBlock is for discovery, access review and mediated introductions only. It does not execute investments, custody assets, settle transactions or create a public securities offering flow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--ecosystem" id="ecosystem" role="region" aria-labelledby="ecosystem-title">
+      <div class="container">
+        <header class="screen__head">
+          <p class="eyebrow">05 / ECOSYSTEM</p>
+          <h2 id="ecosystem-title">One system.<br>Multiple directions.</h2>
+          <p class="lede">GBlock is the dealflow layer of the TECH HY Venture Club ecosystem: a private B2B market club, not an exchange, broker or advisor.</p>
+        </header>
+
+        <div class="eco-grid reveal">
+          <article class="eco-core">
+            <span class="eco-core__tag">CORE PRODUCT</span>
+            <h3>GBlock Club</h3>
+            <p>Private-markets club. A club for project teams building ambitious companies, investors exploring early opportunities, and connectors bringing the right people together.</p>
+            <div class="eco-core__links"><a href="#participate">Choose a path</a><a href="#trust">How trust works</a></div>
+          </article>
+
+          <div class="eco-directions">
+            <div class="eco-item">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;"><b>Ambassador program</b><span>PROGRAMME</span></div>
+              <p>Become a GBlock ambassador. Ambassadors grow the club by bringing private-market professionals into the community. An Ambassador account starts with a 30-point reputation floor and 3 invites, and you share responsibility for every person you invite.</p>
+              <p style="margin-top:8px;color:var(--muted-2);font-size:.76rem;">Market workflows — blocks, dealflow, buying and selling — stay on the Resident path and open when the market opens; you can apply for Residency from the same account later.</p>
+            </div>
+            <div class="eco-item">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;"><b>Residency</b><span>DIRECTION</span></div>
+              <p>Resident status is earned: apply to the waitlist and collect two vouches from members. Residents can vouch for others and open Data Rooms about other companies; the dealflow opens for them once the market opens.</p>
+            </div>
+            <div class="eco-item">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;"><b>GLabs / GPulse / GVoice / GFit</b><span>STRATEGIC DIRECTION</span></div>
+              <p>GBlock through 5 years - единая экосистема для венчурного рынка из пяти продуктов. Каждый можно продавать отдельно, вместе они работают как одно целое.</p>
+              <p style="margin-top:8px;color:var(--muted-2);font-size:.76rem;">Публичное видение из брифа сохранено как стратегическое направление; текущий сайт показывает доступные сейчас и открывающиеся позже возможности GBlock.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--join" id="join" role="region" aria-labelledby="join-title">
+      <div class="container">
+        <header class="screen__head">
+          <p class="eyebrow">06 / JOIN</p>
+          <h2 id="join-title">Join GBlock.</h2>
+          <p class="lede">One identity and one cabinet — there is no role to pick at entry.</p>
+        </header>
+
+        <div class="join-grid">
+          <div class="join-panel reveal">
+            <h3>Your next connection starts here</h3>
+            <p>After your first sign-in you choose your paths: Data Room &amp; Scoring, Ambassador, Apply for Residency. They can be combined and added later. Resident status comes through the waitlist and two vouches. Registration completes from the secure link we email you.</p>
+
+            <div class="join-paths">
+              <b>Paths after sign-in</b>
+              <span>Data Room &amp; Scoring</span>
+              <span>Ambassador</span>
+              <span>Apply for Residency</span>
+            </div>
+
+            <details class="residency-note">
+              <summary>How it works<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p>01 Open your email — Follow the secure link to continue.<br><br>02 Complete your profile — Choose your paths and review the relevant terms.<br><br>03 Enter your workspace — Your available modules follow your account’s permissions.</p>
+            </details>
+
+            <form class="register-form" data-register-form>
+              <label class="field">
+                <span>Work email</span>
+                <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+              </label>
+              <label class="consent">
+                <input type="checkbox" required>
+                <span>I agree to the <a href="https://gblock.club/legal/terms" target="_blank" rel="noreferrer" class="inline-link">Terms of Service</a> and <a href="https://gblock.club/legal/privacy" target="_blank" rel="noreferrer" class="inline-link">Privacy Policy</a>.</span>
+              </label>
+              <button type="submit" class="btn btn--primary">Continue by email</button>
+              <p class="screen-note" style="margin-top:0;">Your next step arrives by email.</p>
+              <p class="form-msg" data-form-msg hidden></p>
+            </form>
+
+            <p class="screen-note">No invitation is needed to register. Already a member? <button type="button" class="text-btn" id="signin-inline" style="padding:0;border-bottom:1px solid var(--accent);font-size:inherit;">Log in by email</button></p>
+            <p class="screen-note">Haven't received an invitation yet? Post a request in the <a href="https://t.me/TECH_HY_VC/6" class="inline-link" target="_blank" rel="noreferrer">TECH HY community</a>. Registration links and invitations are sent by email from an official gblock.club address.</p>
+          </div>
+
+          <div class="faq" id="faq">
+            <div class="faq__head"><span class="eyebrow">FAQ</span><h3>A few things to know</h3></div>
+            <div class="faq__list">
+              <details class="faq-item" id="faq-what"><summary>What is GBlock?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>GBlock is a B2B private market space built for primary market deals, secondary market blocks, M&amp;A deals, Pre-IPO blocks and other valuable assets of private market. The market opens later: at launch you can open a Data Room, order a project scoring and invite others as an Ambassador.</p></div></details>
+              <details class="faq-item" id="faq-market"><summary>Is the market open?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>The market opens later. At launch GBlock offers Data Rooms, project scoring, the public project catalog, scoring vouchers and the Ambassador programme. Blocks, the Secondary Market, the Demand Board and deal threads are switched on separately after launch; no date is set.</p></div></details>
+              <details class="faq-item" id="faq-different"><summary>What makes GBlock different from others?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>Our core difference is the reputation economy. We respect privacy and personal identity. Trust inside the community is based on reputation, activity, and real contribution. Your reputation grows when you bring value, close mutual deals, make useful introductions, and help others create results. At the same time, responsibility is shared. If a person you invited acts badly, scams someone, or damages trust, both the invitee and the person who invited them may be penalized. This protects the community and keeps it clean, responsible, and safer for everyone.</p></div></details>
+              <details class="faq-item" id="faq-access"><summary>Can I request access if I do not have an invitation?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>You do not need an invitation to register: enter your email and we send you a secure sign-in link. Resident status is earned later through the waitlist and two vouches. If you have no contacts yet, ask the TECH HY community for an invitation or a vouch.</p></div></details>
+              <details class="faq-item" id="faq-path"><summary>Do I choose a path when joining?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>Not when you register: there is one identity and one cabinet. After your first sign-in you choose your paths: Data Room &amp; Scoring, Ambassador, Apply for Residency. They can be combined and added later. Resident status comes through the waitlist and two vouches.</p></div></details>
+              <details class="faq-item" id="faq-cost"><summary>Is there a cost to join GBlock?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>Membership and invitation are free.</p></div></details>
+              <details class="faq-item" id="faq-techhy"><summary>How is GBlock related to TECH HY Venture Club?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>GBlock is the dealflow layer of the TECH HY Venture Club ecosystem: a private B2B market club, not an exchange, broker or advisor.</p></div></details>
+              <details class="faq-item" id="faq-contact"><summary>How can I contact an administrator directly?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>The official contact email is <a href="mailto:support@gblock.club" class="inline-link">support@gblock.club</a>.</p></div></details>
+              <details class="faq-item" id="faq-buy-sell"><summary>Can I both buy and sell?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>Yes. A Resident account includes both Buy and Sell workflows inside one canonical identity. It never creates a second identity, duplicate profile, or parallel account.</p></div></details>
+              <details class="faq-item" id="faq-private"><summary>Are private block details public?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>No. Public discovery uses safe previews only. Sensitive details, seller contact routes, gated block information and introductions require approved access and remain operator-reviewable.</p></div></details>
+              <details class="faq-item" id="faq-exchange"><summary>Is GBlock an exchange, broker or settlement platform?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="faq-item__body"><p>No. GBlock is for discovery, access review and mediated introductions only. It does not execute investments, custody assets, settle transactions or create a public securities offering flow.</p></div></details>
+            </div>
+            <p class="screen-note">Clear expectations make better connections. <a href="#faq" class="inline-link">Before you request access.</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <footer class="footer" id="contacts">
+    <button class="drawer-close" id="drawer-close" type="button" aria-label="Close contacts"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Back</button>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <a class="brand" href="#identity"><span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand__name">G<strong>Block</strong></span></a>
+          <p>Good opportunities begin with the right people.</p>
+          <p class="footer__powered"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Powered by TECH HY Venture Club.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Contacts</h3>
+          <a class="footer__mail" href="mailto:support@gblock.club"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> support@gblock.club</a>
+          <a href="https://t.me/TECH_HY_VC/6" target="_blank" rel="noreferrer">TECH HY community <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="footer__col">
+          <h3>Screens</h3>
+          <a href="#identity">01 / Identity</a><a href="#participate">02 / Participate</a><a href="#discover">03 / Discover</a>
+          <a href="#trust">04 / Trust</a><a href="#ecosystem">05 / Ecosystem</a><a href="#join">06 / Join</a><a href="#faq">FAQ</a>
+        </div>
+        <div class="footer__col">
+          <h3>Documents</h3>
+          <a href="https://gblock.club/legal/terms" target="_blank" rel="noreferrer">Terms of Service</a>
+          <a href="https://gblock.club/legal/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>
+          <p style="margin-top:8px;color:var(--muted-2);font-size:.76rem;line-height:1.65;">GBlock. Private B2B market. Not an exchange, broker, or settlement platform. Project information supports your own evaluation; scoring and membership do not guarantee investment outcomes.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="signin-backdrop" id="signin-backdrop" hidden></div>
+  <div class="signin-modal" id="signin-modal" role="dialog" aria-modal="true" aria-labelledby="signin-title" hidden>
+    <div class="signin-panel">
+      <button class="signin-close" id="signin-close" type="button" aria-label="Close sign in">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      </button>
+      <p class="eyebrow">Member access</p>
+      <h2 id="signin-title">Sign in</h2>
+      <p>Registration completes from the secure link we email you. No invitation is needed to register.</p>
+      <div class="signin-actions">
+        <a class="btn btn--primary" href="#identity" id="signin-home">Home</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
