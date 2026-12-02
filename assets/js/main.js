@@ -1,6 +1,4 @@
 /* GBlock modular prototype - design review follow-up */
-import { mountHeroCube } from './hero-cube.js';
-
 (function () {
   'use strict';
 
@@ -567,9 +565,7 @@ import { mountHeroCube } from './hero-cube.js';
     btn.addEventListener('click', function () { setAxis(btn.getAttribute('data-axis')); });
   });
 
-  /* Hero cube */
-  var heroCube = document.getElementById('hero-cube');
-  if (heroCube) mountHeroCube(heroCube);
+  /* Hero cube: CSS-driven motion uses official SVG asset; no JS mount needed. */
 
   syncFromHash();
 })();
