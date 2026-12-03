@@ -112,11 +112,13 @@ em{font-style:normal;color:var(--accent)}
 .identity__head .lede + .lede{margin-top:8px;color:var(--muted-2)}
 .brand-object{grid-area:object;align-self:center;justify-self:end;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:clamp(320px,54vh,660px)}
 .brand-object__frame{position:relative;width:min(100%,700px,64dvh);aspect-ratio:1/1;display:grid;place-items:center;perspective:1200px}
-.brand-object__frame::before{content:"";position:absolute;inset:4%;background:radial-gradient(circle at 62% 58%,rgba(217,185,95,.22),transparent 68%);pointer-events:none}
-.cube-scene{width:min(90%,580px);height:min(90%,580px);display:grid;place-items:center;transform-style:preserve-3d}
+.brand-object__frame::before{content:"";position:absolute;inset:12%;border-radius:9999px;background:radial-gradient(at 50% 0%,rgba(217,185,95,.18) 0%,rgba(0,0,0,0) 60%);filter:blur(40px);pointer-events:none}
+.cube-scene{width:min(62%,400px);height:min(62%,400px);display:grid;place-items:center;transform-style:preserve-3d}
 .cube-rotor{width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;animation:cube-float 9s ease-in-out infinite;will-change:transform}
 .brand-object__frame:hover .cube-rotor{animation-duration:4.5s}
 .cube-fallback{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 48px rgba(217,185,95,.22))}
+.brand-object__frame.is-webgl .cube-rotor{display:none}
+.hero-g-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 @keyframes cube-float{0%,100%{transform:translateY(0) rotateX(3deg) rotateY(-5deg) rotateZ(-.6deg)}50%{transform:translateY(-10px) rotateX(-3deg) rotateY(6deg) rotateZ(.6deg)}}
 .brand-object__tag{margin-top:10px;color:var(--muted-2);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-align:center}
 .principles{grid-area:principles;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);width:100%}
