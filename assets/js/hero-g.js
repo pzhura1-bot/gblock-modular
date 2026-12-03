@@ -110,9 +110,11 @@ async function init() {
 
   function resize() {
     if (destroyed) return;
-    const width = host.clientWidth || 520;
-    const height = host.clientHeight || 520;
-    if (!width || !height) return;
+    const width = Math.round(host.clientWidth);
+    const height = Math.round(host.clientHeight);
+    // Ignore implausible sizes: keeps a stale stylesheet from feeding a
+    // static canvas back into the host and growing the hero without limit.
+    if (!width || !height || width > 4096 || height > 4096) return;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -194,6 +196,8 @@ async function init() {
   }
 
   canvas.className = 'hero-g-canvas';
+  // Inline placement so the canvas never depends on a freshly cached stylesheet.
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
   canvas.setAttribute('aria-hidden', 'true');
   host.appendChild(canvas);
 
@@ -207,6 +211,8 @@ async function init() {
     stop();
     canvas.remove();
     host.classList.remove('is-webgl');
+    const rotorEl = host.querySelector('.cube-rotor');
+    if (rotorEl) rotorEl.style.display = '';
     if (resizeObserver) resizeObserver.disconnect();
     if (visibilityObserver) visibilityObserver.disconnect();
     host.removeEventListener('pointermove', onPointerMove);
@@ -226,6 +232,9 @@ async function init() {
   if (!reducedMotion) start();
 
   host.classList.add('is-webgl');
+  // Hide the SVG rotor directly as well, so a stale stylesheet cannot show both marks.
+  const rotor = host.querySelector('.cube-rotor');
+  if (rotor) rotor.style.display = 'none';
 }
 
 if (document.readyState === 'loading') {
